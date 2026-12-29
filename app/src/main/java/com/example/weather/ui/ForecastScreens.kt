@@ -74,7 +74,7 @@ fun ThreeDayScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 10.dp)
+            .padding(bottom = 24.dp)
     ) {
         PageHead(
             eyebrow = if (english) "Forecast" else "Прогноз",
@@ -404,7 +404,7 @@ fun WeekScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 10.dp)
+            .padding(bottom = 24.dp)
     ) {
         PageHead(
             eyebrow = if (english) "Forecast" else "Прогноз",

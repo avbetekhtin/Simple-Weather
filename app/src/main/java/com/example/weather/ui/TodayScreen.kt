@@ -74,7 +74,7 @@ fun TodayScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(bottom = 10.dp),
+            .padding(bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TodayHero(today = today, settings = settings, english = english, onTempTap = onTempTap)

@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,13 +20,10 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -38,7 +33,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +57,6 @@ import com.example.weather.settings.WindUnit
 import com.example.weather.ui.theme.GolosFamily
 import com.example.weather.ui.theme.NunitoFamily
 import com.example.weather.ui.theme.SkyColors
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -188,12 +181,11 @@ private fun HomeContent(
                     }
 
                     val pagerState = rememberPagerState(pageCount = { 3 })
-                    val scope = rememberCoroutineScope()
 
-                    Column(Modifier.weight(1f).fillMaxWidth()) {
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
                         HorizontalPager(
                             state = pagerState,
-                            modifier = Modifier.weight(1f).fillMaxWidth()
+                            modifier = Modifier.fillMaxSize()
                         ) { page ->
                             when (page) {
                                 0 -> TodayScreen(
@@ -218,15 +210,12 @@ private fun HomeContent(
                             }
                         }
 
-                        HomeTabBar(
+                        PagerDots(
                             current = pagerState.currentPage,
-                            english = english,
-                            onSelect = { target ->
-                                scope.launch { pagerState.animateScrollToPage(target) }
-                            },
+                            count = 3,
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 18.dp, end = 18.dp, top = 2.dp, bottom = 8.dp)
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 10.dp)
                         )
                     }
                 }
@@ -397,105 +386,6 @@ private fun RoundIconButton(
             contentDescription = contentDescription,
             tint = SkyColors.Ink,
             modifier = Modifier.size(20.dp)
-        )
-    }
-}
-
-@Composable
-private fun HomeTabBar(
-    current: Int,
-    english: Boolean,
-    onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val shape = RoundedCornerShape(31.dp)
-    Row(
-        modifier = modifier
-            .height(62.dp)
-            .shadow(16.dp, shape, ambientColor = Color(0x55304E8C), spotColor = Color(0x55304E8C))
-            .clip(shape)
-            .background(Color(0xD1FFFFFF))
-            .border(1.dp, SkyColors.WhiteBorder, shape)
-            .padding(5.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        TabItem(
-            title = if (english) "Today" else "Сегодня",
-            icon = Icons.Filled.WbSunny,
-            active = current == 0,
-            iconColor = Color(0xFFFFAA2B),
-            onClick = { onSelect(0) },
-            modifier = Modifier.weight(1f)
-        )
-        TabItem(
-            title = if (english) "3 days" else "3 дня",
-            icon = Icons.Filled.CalendarMonth,
-            active = current == 1,
-            iconColor = Color(0xFF2F8FE8),
-            onClick = { onSelect(1) },
-            modifier = Modifier.weight(1f)
-        )
-        TabItem(
-            title = if (english) "Week" else "Неделя",
-            icon = Icons.Filled.BarChart,
-            active = current == 2,
-            iconColor = Color(0xFFFF7A59),
-            onClick = { onSelect(2) },
-            modifier = Modifier.weight(1f)
-        )
-    }
-}
-
-@Composable
-private fun RowScope.TabItem(
-    title: String,
-    icon: ImageVector,
-    active: Boolean,
-    iconColor: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val shape = RoundedCornerShape(26.dp)
-    Row(
-        modifier = modifier
-            .fillMaxHeight()
-            .then(
-                if (active) Modifier.shadow(
-                    10.dp,
-                    shape,
-                    ambientColor = Color(0x804F55FF),
-                    spotColor = Color(0x804F55FF)
-                ) else Modifier
-            )
-            .clip(shape)
-            .then(
-                if (active) Modifier.background(
-                    Brush.horizontalGradient(
-                        listOf(Color(0xFF2F6BFF), Color(0xFF6B5CFF))
-                    )
-                ) else Modifier
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (active) Color.White else iconColor,
-            modifier = Modifier.size(18.dp)
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(
-            title,
-            fontFamily = NunitoFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 12.sp,
-            lineHeight = 15.sp,
-            letterSpacing = (-0.2).sp,
-            color = if (active) Color.White else Color(0xFF5B6B82),
-            maxLines = 1
         )
     }
 }
