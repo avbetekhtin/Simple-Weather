@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -43,6 +44,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -182,10 +185,10 @@ private fun HomeContent(
 
                     val pagerState = rememberPagerState(pageCount = { 3 })
 
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                    Column(Modifier.weight(1f).fillMaxWidth()) {
                         HorizontalPager(
                             state = pagerState,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.weight(1f).fillMaxWidth()
                         ) { page ->
                             when (page) {
                                 0 -> TodayScreen(
@@ -214,8 +217,8 @@ private fun HomeContent(
                             current = pagerState.currentPage,
                             count = 3,
                             modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .padding(bottom = 10.dp)
+                                .fillMaxWidth()
+                                .padding(top = 2.dp, bottom = 8.dp)
                         )
                     }
                 }
@@ -282,12 +285,15 @@ private fun WeatherTopBar(
             .format(Date())
             .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
     }
+    val fontScale = LocalDensity.current.fontScale
+    val screenWidth = LocalConfiguration.current.screenWidthDp
+    val compactCity = screenWidth < 380 && fontScale > 1.15f
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 22.dp, end = 20.dp, top = 6.dp)
-            .height(54.dp),
+            .heightIn(min = 54.dp),
         verticalAlignment = Alignment.Top
     ) {
         Row(
@@ -320,8 +326,8 @@ private fun WeatherTopBar(
                         text = city,
                         fontFamily = NunitoFamily,
                         fontWeight = FontWeight.Black,
-                        fontSize = 24.sp,
-                        lineHeight = 26.sp,
+                        fontSize = if (compactCity) 20.sp else 24.sp,
+                        lineHeight = if (compactCity) 24.sp else 26.sp,
                         letterSpacing = (-0.7).sp,
                         color = SkyColors.Ink,
                         maxLines = 1,

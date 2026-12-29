@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -74,7 +75,7 @@ fun TodayScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(bottom = 24.dp),
+            .padding(bottom = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         TodayHero(today = today, settings = settings, english = english, onTempTap = onTempTap)
@@ -370,7 +371,7 @@ private fun MetricTile(
     val shape = RoundedCornerShape(24.dp)
     Column(
         modifier = modifier
-            .height(80.dp)
+            .heightIn(min = 80.dp)
             .shadow(10.dp, shape, ambientColor = shadowColor, spotColor = shadowColor)
             .clip(shape)
             .background(Brush.linearGradient(colors = gradient))
@@ -379,7 +380,7 @@ private fun MetricTile(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.height(22.dp)
+            modifier = Modifier.heightIn(min = 22.dp)
         ) {
             Box(
                 Modifier
@@ -573,7 +574,7 @@ private fun SunCard(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(84.dp)
+            .heightIn(min = 84.dp)
             .shadow(14.dp, shape, ambientColor = Color(0x59FF8C5A), spotColor = Color(0x59FF8C5A))
             .clip(shape)
             .background(

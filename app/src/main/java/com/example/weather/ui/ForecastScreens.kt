@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -44,6 +45,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,7 +77,7 @@ fun ThreeDayScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 24.dp)
+            .padding(bottom = 12.dp)
     ) {
         PageHead(
             eyebrow = if (english) "Forecast" else "Прогноз",
@@ -170,6 +173,8 @@ private fun DayCard(
         1 -> Color(0x221EAA96)
         else -> Color(0x26F09650)
     }
+    val compactHeader = LocalConfiguration.current.screenWidthDp < 380 &&
+        LocalDensity.current.fontScale > 1.15f
 
     Column(
         modifier = Modifier
@@ -199,13 +204,14 @@ private fun DayCard(
                     )
                     Spacer(Modifier.width(3.dp))
                     Text(
-                        "· ${dayDateLong(day.dateIso, english)}",
+                        "· ${if (compactHeader) dayDateShort(day.dateIso, english) else dayDateLong(day.dateIso, english)}",
                         fontFamily = GolosFamily,
                         fontWeight = FontWeight.Medium,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                         color = SkyColors.Muted,
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(bottom = 2.dp)
                     )
                 }
@@ -404,7 +410,7 @@ fun WeekScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 24.dp)
+            .padding(bottom = 12.dp)
     ) {
         PageHead(
             eyebrow = if (english) "Forecast" else "Прогноз",
@@ -464,6 +470,8 @@ private fun WeekDayRow(
     onToggle: () -> Unit
 ) {
     val isToday = isTodayIso(day.dateIso)
+    val compactDayLabel = LocalConfiguration.current.screenWidthDp < 380 &&
+        LocalDensity.current.fontScale > 1.15f
     val rowModifier = if (isToday) {
         Modifier.background(Brush.horizontalGradient(listOf(Color(0x3D7CC4FF), Color(0x4DFFECAA))))
     } else {
@@ -475,8 +483,8 @@ private fun WeekDayRow(
             .fillMaxWidth()
             .then(rowModifier)
             .clickable(onClick = onToggle)
-            .height(60.dp)
-            .padding(horizontal = 14.dp),
+            .heightIn(min = 60.dp)
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.width(64.dp)) {
@@ -484,11 +492,12 @@ private fun WeekDayRow(
                 if (isToday) (if (english) "Today" else "Сегодня") else weekdayShort(day.dateIso, english),
                 fontFamily = NunitoFamily,
                 fontWeight = FontWeight.Black,
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
+                fontSize = if (compactDayLabel) 11.sp else 12.5.sp,
+                lineHeight = if (compactDayLabel) 14.sp else 16.sp,
                 letterSpacing = (-0.3).sp,
                 color = if (isToday) SkyColors.CobaltDeep else SkyColors.Ink,
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(1.dp))
             Text(
@@ -498,25 +507,26 @@ private fun WeekDayRow(
                 fontSize = 10.5.sp,
                 lineHeight = 13.sp,
                 color = SkyColors.Faint,
-                maxLines = 1
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
 
         val haloColors = weekHaloColors(day.icon)
         val haloShadow = if (day.icon == WeatherIcon.CLOUD) Color(0x26F0A050) else Color(0x263C8CD8)
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(38.dp)
                 .shadow(4.dp, CircleShape, ambientColor = haloShadow, spotColor = haloShadow)
                 .clip(CircleShape)
                 .background(Brush.linearGradient(haloColors))
                 .border(1.dp, Color.White.copy(alpha = 0.55f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            WeatherGlyph(day.icon, 30.dp)
+            WeatherGlyph(day.icon, 28.dp)
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
 
         Column(Modifier.weight(1f)) {
             Text(
@@ -548,10 +558,10 @@ private fun WeekDayRow(
                 )
             }
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
 
         Column(
-            modifier = Modifier.width(72.dp),
+            modifier = Modifier.width(66.dp),
             horizontalAlignment = Alignment.End
         ) {
             Row(verticalAlignment = Alignment.Bottom) {
@@ -588,7 +598,7 @@ private fun WeekDayRow(
                     .height(5.dp)
             )
         }
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(6.dp))
         Icon(
             Icons.Filled.ExpandMore,
             contentDescription = if (expanded) {
@@ -598,7 +608,7 @@ private fun WeekDayRow(
             },
             tint = if (expanded) SkyColors.Cobalt else Color(0xFF96A2B4),
             modifier = Modifier
-                .size(16.dp)
+                .size(15.dp)
                 .rotate(if (expanded) 180f else 0f)
         )
     }
