@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Солнце по центру защищённой зоны -->
+    <path
+        android:fillColor="#FFD60A"
+        android:pathData="M54,40 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <group>
+        <path android:fillColor="#FFD60A" android:pathData="M52,18 h4 v10 h-4 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M52,80 h4 v10 h-4 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M18,52 h10 v4 h-10 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M80,52 h10 v4 h-10 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M30,28 l3,-3 l7,7 l-3,3 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M71,69 l3,-3 l7,7 l-3,3 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M75,28 l3,3 l-7,7 l-3,-3 z" />
+        <path android:fillColor="#FFD60A" android:pathData="M33,69 l3,3 l-7,7 l-3,-3 z" />
+    </group>
+</vector>

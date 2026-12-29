@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#81D8FF"/><stop offset="1" stop-color="#EAF9FF"/></linearGradient>
+    <linearGradient id="cloudy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7397B5"/><stop offset="1" stop-color="#D6E2EA"/></linearGradient>
+    <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243554"/><stop offset="1" stop-color="#7187B1"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".18"/></filter>
+    <style>
+      .phone{stroke:#fff;stroke-width:5}.ink{font-family:Arial,sans-serif;fill:#17324D}.light{font-family:Arial,sans-serif;fill:#fff}.muted{font-family:Arial,sans-serif;fill:#55718B}.tiny{font-size:14px}.small{font-size:17px}.body{font-size:21px}.title{font-size:29px;font-weight:700}.temp{font-size:92px;font-weight:300}.card{fill:#fff;fill-opacity:.93}.metric{font-size:26px;font-weight:700}.label{font-size:15px}.center{text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1500" height="760" fill="#F2F6F8"/>
+  <text x="750" y="38" class="ink title center">Предварительный макет: настроение интерфейса меняется вместе с погодой</text>
+
+  <g transform="translate(55 65)">
+    <rect width="420" height="650" rx="38" fill="url(#sky)" class="phone" filter="url(#shadow)"/>
+    <text x="28" y="38" class="ink small">7:58</text><text x="392" y="38" class="ink tiny" text-anchor="end">Wi-Fi · 73%</text>
+    <text x="30" y="80" class="ink" font-size="28">⌾</text><text x="390" y="80" class="ink" font-size="28" text-anchor="end">⚙</text>
+    <text x="210" y="112" class="ink small center">Пн, 31 августа</text><text x="210" y="146" class="ink title center">Калининград</text>
+    <text x="92" y="246" font-size="90">☀</text><text x="222" y="246" class="ink temp">24°</text>
+    <text x="210" y="284" class="ink body center">Ясно, ощущается как 25°</text><text x="210" y="315" class="ink small center">Мин 18°  |  Макс 26°</text>
+    <rect x="18" y="338" width="384" height="150" rx="24" class="card" filter="url(#shadow)"/>
+    <text x="36" y="366" class="ink tiny">ПОЧАСОВОЙ ПРОГНОЗ</text>
+    <g class="ink center small"><text x="61" y="400">12</text><text x="126" y="400">13</text><text x="191" y="400">14</text><text x="256" y="400">15</text><text x="321" y="400">16</text><text x="376" y="400">17</text></g>
+    <g class="center" font-size="30"><text x="61" y="435">☀</text><text x="126" y="435">☀</text><text x="191" y="435">☀</text><text x="256" y="435">☀</text><text x="321" y="435">◒</text><text x="376" y="435">◒</text></g>
+    <g class="ink center body"><text x="61" y="467">23°</text><text x="126" y="467">24°</text><text x="191" y="467">25°</text><text x="256" y="467">26°</text><text x="321" y="467">25°</text><text x="376" y="467">24°</text></g>
+    <rect x="18" y="500" width="384" height="92" rx="24" class="card" filter="url(#shadow)"/>
+    <g class="center"><text x="86" y="530" font-size="28">≋</text><text x="210" y="530" font-size="28">◉</text><text x="334" y="530" font-size="28">♢</text><text x="86" y="553" class="muted label">Ветер</text><text x="210" y="553" class="muted label">Влажность</text><text x="334" y="553" class="muted label">Осадки</text><text x="86" y="580" class="ink metric">12 км/ч</text><text x="210" y="580" class="ink metric">65%</text><text x="334" y="580" class="ink metric">10%</text></g>
+    <text x="210" y="625" class="ink small center">●  ○  ○</text>
+    <text x="210" y="680" class="ink title center">ЯСНО</text>
+  </g>
+
+  <g transform="translate(540 65)">
+    <rect width="420" height="650" rx="38" fill="url(#cloudy)" class="phone" filter="url(#shadow)"/>
+    <text x="28" y="38" class="light small">7:58</text><text x="392" y="38" class="light tiny" text-anchor="end">Wi-Fi · 73%</text>
+    <text x="30" y="80" class="light" font-size="28">⌾</text><text x="390" y="80" class="light" font-size="28" text-anchor="end">⚙</text>
+    <text x="210" y="112" class="light small center">Пн, 31 августа</text><text x="210" y="146" class="light title center">Калининград</text>
+    <text x="72" y="246" font-size="90">☁</text><text x="222" y="246" class="light temp">19°</text>
+    <text x="210" y="284" class="light body center">Пасмурно, ощущается как 19°</text><text x="210" y="315" class="light small center">Мин 17°  |  Макс 23°</text>
+    <rect x="18" y="338" width="384" height="150" rx="24" class="card" filter="url(#shadow)"/>
+    <text x="36" y="366" class="ink tiny">ПОЧАСОВОЙ ПРОГНОЗ</text>
+    <g class="ink center small"><text x="61" y="400">12</text><text x="126" y="400">13</text><text x="191" y="400">14</text><text x="256" y="400">15</text><text x="321" y="400">16</text><text x="376" y="400">17</text></g>
+    <g class="center" font-size="30"><text x="61" y="435">☁</text><text x="126" y="435">☁</text><text x="191" y="435">☁</text><text x="256" y="435">☁</text><text x="321" y="435">☁</text><text x="376" y="435">◒</text></g>
+    <g class="ink center body"><text x="61" y="467">18°</text><text x="126" y="467">19°</text><text x="191" y="467">19°</text><text x="256" y="467">20°</text><text x="321" y="467">20°</text><text x="376" y="467">21°</text></g>
+    <rect x="18" y="500" width="384" height="92" rx="24" class="card" filter="url(#shadow)"/>
+    <g class="center"><text x="86" y="530" font-size="28" fill="#168BCC">≋</text><text x="210" y="530" font-size="28" fill="#168BCC">◉</text><text x="334" y="530" font-size="28" fill="#168BCC">♢</text><text x="86" y="553" class="muted label">Ветер</text><text x="210" y="553" class="muted label">Влажность</text><text x="334" y="553" class="muted label">Осадки</text><text x="86" y="580" class="ink metric">3 м/с</text><text x="210" y="580" class="ink metric">87%</text><text x="334" y="580" class="ink metric">40%</text></g>
+    <text x="210" y="625" class="light small center">○  ●  ○</text>
+    <text x="210" y="680" class="light title center">ОБЛАЧНО</text>
+  </g>
+
+  <g transform="translate(1025 65)">
+    <rect width="420" height="650" rx="38" fill="url(#storm)" class="phone" filter="url(#shadow)"/>
+    <text x="28" y="38" class="light small">7:58</text><text x="392" y="38" class="light tiny" text-anchor="end">Wi-Fi · 73%</text>
+    <text x="30" y="80" class="light" font-size="28">⌾</text><text x="390" y="80" class="light" font-size="28" text-anchor="end">⚙</text>
+    <text x="210" y="112" class="light small center">Пн, 31 августа</text><text x="210" y="146" class="light title center">Калининград</text>
+    <text x="82" y="246" font-size="90">⛈</text><text x="222" y="246" class="light temp">17°</text>
+    <text x="210" y="284" class="light body center">Гроза, ощущается как 16°</text><text x="210" y="315" class="light small center">Мин 15°  |  Макс 20°</text>
+    <rect x="18" y="338" width="384" height="150" rx="24" fill="#F9FCFF" fill-opacity=".96" filter="url(#shadow)"/>
+    <text x="36" y="366" class="ink tiny">ПОЧАСОВОЙ ПРОГНОЗ</text>
+    <g class="ink center small"><text x="61" y="400">12</text><text x="126" y="400">13</text><text x="191" y="400">14</text><text x="256" y="400">15</text><text x="321" y="400">16</text><text x="376" y="400">17</text></g>
+    <g class="center" font-size="30"><text x="61" y="435">⛈</text><text x="126" y="435">☂</text><text x="191" y="435">☂</text><text x="256" y="435">☁</text><text x="321" y="435">☁</text><text x="376" y="435">◒</text></g>
+    <g class="ink center body"><text x="61" y="467">16°</text><text x="126" y="467">17°</text><text x="191" y="467">17°</text><text x="256" y="467">18°</text><text x="321" y="467">19°</text><text x="376" y="467">20°</text></g>
+    <rect x="18" y="500" width="384" height="92" rx="24" fill="#F9FCFF" fill-opacity=".96" filter="url(#shadow)"/>
+    <g class="center"><text x="86" y="530" font-size="28" fill="#168BCC">≋</text><text x="210" y="530" font-size="28" fill="#168BCC">◉</text><text x="334" y="530" font-size="28" fill="#168BCC">♢</text><text x="86" y="553" class="muted label">Ветер</text><text x="210" y="553" class="muted label">Влажность</text><text x="334" y="553" class="muted label">Осадки</text><text x="86" y="580" class="ink metric">8 м/с</text><text x="210" y="580" class="ink metric">92%</text><text x="334" y="580" class="ink metric">75%</text></g>
+    <text x="210" y="625" class="light small center">○  ○  ●</text>
+    <text x="210" y="680" class="light title center">ГРОЗА</text>
+  </g>
+</svg>
