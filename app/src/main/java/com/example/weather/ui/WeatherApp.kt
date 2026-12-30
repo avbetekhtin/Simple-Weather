@@ -159,6 +159,7 @@ private fun HomeContent(
             when {
                 state.isLoading -> LoadingBox(
                     english = english,
+                    locating = state.isLocating,
                     modifier = Modifier.weight(1f).fillMaxWidth()
                 )
 
@@ -288,6 +289,9 @@ private fun WeatherTopBar(
     val fontScale = LocalDensity.current.fontScale
     val screenWidth = LocalConfiguration.current.screenWidthDp
     val compactCity = screenWidth < 380 && fontScale > 1.15f
+    val displayCity = city.ifBlank {
+        if (english) "Finding city…" else "Поиск города…"
+    }
 
     Row(
         modifier = Modifier
@@ -323,7 +327,7 @@ private fun WeatherTopBar(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = city,
+                        text = displayCity,
                         fontFamily = NunitoFamily,
                         fontWeight = FontWeight.Black,
                         fontSize = if (compactCity) 20.sp else 24.sp,
@@ -397,17 +401,25 @@ private fun RoundIconButton(
 }
 
 @Composable
-private fun LoadingBox(english: Boolean, modifier: Modifier = Modifier) {
+private fun LoadingBox(
+    english: Boolean,
+    locating: Boolean = false,
+    modifier: Modifier = Modifier
+) {
     Box(modifier, contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(color = SkyColors.Cobalt, strokeWidth = 3.dp)
             Spacer(Modifier.height(12.dp))
             Text(
-                if (english) "Loading forecast…" else "Загрузка прогноза…",
+                when {
+                    locating -> if (english) "Detecting location…" else "Определяем местоположение…"
+                    else -> if (english) "Loading forecast…" else "Загрузка прогноза…"
+                },
                 color = SkyColors.Ink,
                 fontFamily = GolosFamily,
                 fontWeight = FontWeight.Medium,
-                fontSize = 15.sp
+                fontSize = 15.sp,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
         }
     }

@@ -12,9 +12,9 @@ class WeatherRepository {
             try {
                 // Use bundled coordinates for the preset cities so a DNS problem in
                 // the geocoding service does not prevent the initial forecast.
-                val preset = presetCities[cityName]
+                val preset = Cities.byName(cityName)
                 if (preset != null) {
-                    Result.success(cityName to api.toWeatherData(api.fetchForecast(preset.first, preset.second)))
+                    Result.success(cityName to api.toWeatherData(api.fetchForecast(preset.latitude, preset.longitude)))
                 } else {
                     val geo = api.geocodeCity(cityName)
                         ?: return@withContext Result.failure(Exception("Город не найден"))
@@ -30,19 +30,6 @@ class WeatherRepository {
                 Result.failure(Exception(message, e))
             }
         }
-
-    private val presetCities = mapOf(
-        "Калининград" to (54.7104 to 20.4522),
-        "Москва" to (55.7558 to 37.6173),
-        "Санкт-Петербург" to (59.9343 to 30.3351),
-        "Новосибирск" to (55.0084 to 82.9357),
-        "Екатеринбург" to (56.8389 to 60.6057),
-        "Казань" to (55.7879 to 49.1233),
-        "Нижний Новгород" to (56.2965 to 43.9361),
-        "Сочи" to (43.5855 to 39.7231),
-        "Владивосток" to (43.1155 to 131.8855),
-        "Калуга" to (54.5138 to 36.2612)
-    )
 
     suspend fun getWeatherByCoords(latitude: Double, longitude: Double): Result<WeatherData> =
         withContext(Dispatchers.IO) {

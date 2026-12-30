@@ -82,7 +82,7 @@ fun AboutScreen(onBack: () -> Unit) {
             )
             Spacer(Modifier.height(12.dp))
             Text("Прогноз погоды", color = onBg, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
-            Text("Версия 1.0.7", color = onBg.copy(alpha = 0.5f), fontSize = 14.sp)
+            Text("Версия 1.0.8", color = onBg.copy(alpha = 0.5f), fontSize = 14.sp)
             Spacer(Modifier.height(10.dp))
             Text(
                 "Данные предоставлены сервисом Open-Meteo.\nПогода для всего мира без ключей и подписок.",
