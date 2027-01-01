@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,10 +45,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.weather.WeatherUiState
@@ -286,9 +290,6 @@ private fun WeatherTopBar(
             .format(Date())
             .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
     }
-    val fontScale = LocalDensity.current.fontScale
-    val screenWidth = LocalConfiguration.current.screenWidthDp
-    val compactCity = screenWidth < 380 && fontScale > 1.15f
     val displayCity = city.ifBlank {
         if (english) "Finding city…" else "Поиск города…"
     }
@@ -325,24 +326,18 @@ private fun WeatherTopBar(
             }
             Spacer(Modifier.width(9.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
+                Row(verticalAlignment = Alignment.Top) {
+                    AutoSizeCityTitle(
                         text = displayCity,
-                        fontFamily = NunitoFamily,
-                        fontWeight = FontWeight.Black,
-                        fontSize = if (compactCity) 20.sp else 24.sp,
-                        lineHeight = if (compactCity) 24.sp else 26.sp,
-                        letterSpacing = (-0.7).sp,
-                        color = SkyColors.Ink,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
+                        modifier = Modifier.weight(1f)
                     )
                     Icon(
                         Icons.Filled.ExpandMore,
                         contentDescription = if (english) "Choose city" else "Выбрать город",
                         tint = SkyColors.Ink.copy(alpha = 0.42f),
-                        modifier = Modifier.size(19.dp)
+                        modifier = Modifier
+                            .padding(top = 3.dp)
+                            .size(19.dp)
                     )
                 }
                 Text(
@@ -373,6 +368,72 @@ private fun WeatherTopBar(
         }
     }
 }
+
+/**
+ * Название города в шапке.
+ *
+ * Названия с пробелом или дефисом («Санкт-Петербург», «Нижний Новгород»)
+ * переносятся максимум на две строки (после дефиса — с мягким переносом).
+ * Длинные слова без естественного переноса аккуратно уменьшаются по шрифту,
+ * чтобы не обрезаться многоточием. Подбирается максимальный размер от 24sp
+ * до 12sp, при котором текст полностью помещается.
+ */
+@Composable
+private fun AutoSizeCityTitle(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    // Невидимый пробел после дефиса даёт аккуратный перенос «Санкт-» / «Петербург».
+    val prepared = remember(text) { text.replace("-", "-\u200B") }
+    val hasNaturalBreak = text.any { it == ' ' || it == '-' }
+    val maxLines = if (hasNaturalBreak) 2 else 1
+    val measurer = rememberTextMeasurer()
+
+    BoxWithConstraints(modifier = modifier) {
+        val density = LocalDensity.current
+        val maxWidthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+        val fontScale = density.fontScale
+
+        val fontSize = remember(prepared, maxWidthPx, maxLines, fontScale) {
+            var candidate = MAX_CITY_FONT_SP
+            while (candidate > MIN_CITY_FONT_SP) {
+                val result = measurer.measure(
+                    text = AnnotatedString(prepared),
+                    style = TextStyle(
+                        fontFamily = NunitoFamily,
+                        fontWeight = FontWeight.Black,
+                        fontSize = candidate.sp,
+                        lineHeight = (candidate + 2f).sp,
+                        letterSpacing = (-0.7).sp
+                    ),
+                    overflow = TextOverflow.Clip,
+                    softWrap = true,
+                    maxLines = maxLines,
+                    constraints = Constraints(maxWidth = maxWidthPx)
+                )
+                if (!result.hasVisualOverflow && result.lineCount <= maxLines) break
+                candidate -= 0.5f
+            }
+            candidate.coerceAtLeast(MIN_CITY_FONT_SP)
+        }
+
+        Text(
+            text = prepared,
+            fontFamily = NunitoFamily,
+            fontWeight = FontWeight.Black,
+            fontSize = fontSize.sp,
+            lineHeight = (fontSize + 2f).sp,
+            letterSpacing = (-0.7).sp,
+            color = SkyColors.Ink,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            softWrap = true
+        )
+    }
+}
+
+private const val MAX_CITY_FONT_SP = 24f
+private const val MIN_CITY_FONT_SP = 12f
 
 @Composable
 private fun RoundIconButton(
